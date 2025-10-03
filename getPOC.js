@@ -29,20 +29,18 @@ function getPOC(config) {
             range: config.timeframe === '1W' ? 50 : config.range,
         });
         chart.onUpdate(async (e) => {
-            console.log(chart.periods);
-            
             try {
-                const periods = chart.periods || [];
-                if (!periods.length) return;
-                const currentPrice = periods[0].close;
-                const {pocLevel} = computePOC(chart.periods)
+                const periods = chart.periods || []
+                if (!periods.length) return
+                const currentPrice = periods[0].close
+                const { pocLevel } = computePOC(chart.periods)
                 if (!resolved) {
-                    resolved = true;
-                    cleanup();
-                    resolve({pocLevel, currentPrice});
+                    resolved = true
+                    cleanup()
+                    resolve({ pocLevel, currentPrice, chartPeriods: chart.periods })
                 }
             } catch (err) {
-                cleanup(err);
+                cleanup(err)
             }
         })
     })
